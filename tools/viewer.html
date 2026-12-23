@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000;overflow:hidden"><script type=module>
+import {THREE,loadTextures,setQuality,Q,Post,V} from '../js/gfx.js'; import * as T from '../js/toys.js';
+const q=new URLSearchParams(location.search); setQuality(q.get('q')||'high');
+const base=document.createElement('base'); base.href='../'; document.head.append(base);
+const r=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'}); r.setSize(innerWidth,innerHeight); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.toneMapping=THREE.NoToneMapping; document.body.append(r.domElement);
+await loadTextures(); const s=new THREE.Scene(); s.background=new THREE.Color(0x15171a); const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.05,50);
+const h=new THREE.HemisphereLight(0xffffff,0x554433,+(q.get('amb')||1.1)); s.add(h); const l=new THREE.SpotLight(0xffffff,60,20,.6,.6,1.6); l.position.set(2.2,3.4,4); l.castShadow=true; l.shadow.mapSize.set(1024,1024); l.shadow.bias=-.002; s.add(l,l.target); l.target.position.set(0,.5,0);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x55504a})); fl.receiveShadow=true; s.add(fl);
+const P=T.POSE,set=q.get('set')||'plush',L=[];
+if(set==='plush')L.push(T.plush('bear',{a:0x9a6a3a,b:0xe0bb88}),T.plush('bear',{broken:true}).pose(P.stand).eyesOn(1),T.plush('monster',{a:0x6a2fb0,b:0xb58be0}),T.plush('monster',{a:0x18a8a8,b:0x9fe8e0,broken:true}).eyesOn(1).pose({jaw:.6}),T.plush('rabbit',{a:0x5e8683,b:0xb9c6bd,broken:true}).eyesOn(1).pose({jaw:.5}),T.plush('monkey',{a:0x4a2c18,b:0xc08a60,broken:true}).eyesOn(1).pose({jaw:.5,armL:[-.9,0,.5],armR:[-.9,0,-.5]}));
+if(set==='other')L.push(T.doll({broken:true}).eyesOn(1).pose({jaw:.35}),T.doll({broken:false}),T.jester().eyesOn(1).pose({jaw:.4,armL:[0,0,1.6]}),Object.assign(T.jack().eyesOn(1),{ext:1,extT:1}).pose({jaw:.5,lid:[-1.9,0,0]}),T.puppet().eyesOn(.0).pose({jaw:.3}),T.scuttler().eyesOn(1).pose({jaw:.5}),T.robot().eyesOn(.6));
+if(set==='show')L.push(...[[0x6a2fb0,0xa57be0],[0xf07818,0xffc070],[0x14a0a8,0x8fe0d8],[0xe8489a,0xffc0da],[0x8ad020,0xd8f080]].map(c=>T.plush('monster',{a:c[0],b:c[1]}).pose(P.sit)));
+const w=set==='other'?.95:.85; L.forEach((t,i)=>{t.at((i-(L.length-1)/2)*w,0,0,+(q.get('ry')||.25)); if(P===0)0; t.snap(); s.add(t.root); for(let k=0;k<60;k++)t.update(.02)});
+const z=+(q.get('d')||0); const one=q.get('one'); if(one!=null){const t=L[+one]; cam.position.set(t.root.position.x,+(q.get('y')||.75),+(q.get('z')||2)); cam.lookAt(t.root.position.x,+(q.get('ty')||.6),0)} else {cam.position.set(0,1.1,L.length*1.55+z); cam.lookAt(0,.52,0)}
+const p=new Post(r); p.size(innerWidth,innerHeight); p.u.uExp.value=1; r.info.autoReset=false; p.render(s,cam); window.INFO={calls:r.info.render.calls,tris:r.info.render.triangles}; window.READY=1; document.title='ok';
+</script>

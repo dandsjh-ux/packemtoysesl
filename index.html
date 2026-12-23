@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Packem Toys: Night Shift</title>
+<meta name="description" content="A first-person horror game about touch words. Feel your way through seven dark rooms and type the right word to open each door.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120d0a'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%238a5a30'/%3E%3Ccircle cx='23' cy='9' r='5' fill='%238a5a30'/%3E%3Ccircle cx='16' cy='17' r='11' fill='%23a06a3a'/%3E%3Ccircle cx='12' cy='15' r='2.4' fill='%23ff3a20'/%3E%3Ccircle cx='20' cy='15' r='2.4' fill='%23ff3a20'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="First-person view of the toy factory"></canvas>
+<div id="stick"><i></i></div>
+
+<div id="hud">
+  <div id="goalbox"><span id="goal"></span></div>
+  <div id="btns"><button id="bnote" aria-label="Notebook">Notebook<kbd>N</kbd></button><button id="bpause" aria-label="Pause">Pause<kbd>P</kbd></button></div>
+  <div id="dot"></div>
+  <div id="prompt" hidden></div>
+  <button id="act" hidden></button>
+  <div id="card" aria-live="polite"></div>
+  <div id="read" hidden aria-live="polite"></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="sub" hidden aria-live="polite"></div>
+  <div id="call" hidden><button id="answer">Answer the phone <kbd>E</kbd></button></div>
+  <button id="skip" hidden>Skip</button>
+</div>
+
+<section id="o-pad" class="over" hidden aria-label="Door keypad">
+  <div class="pad">
+    <header><b id="kdoor"></b><button data-close>Step back</button></header>
+    <p id="kcluet"></p><button id="kclue">Hear the clue again</button>
+    <p id="kask"></p><div id="boxes"></div><p id="kmsg" aria-live="polite"></p>
+    <div id="keys"></div><button id="kenter">Enter</button>
+  </div>
+</section>
+
+<section id="o-note" class="over" hidden aria-label="Notebook">
+  <div class="paper"><button data-close class="x">Close</button>
+    <div class="cols"><div><div id="nroom"></div><button id="hintb">Show me a hint</button><p id="hinttext"></p><div id="nchart"></div></div><div id="nwords"></div></div>
+  </div>
+</section>
+
+<section id="o-chart" class="over" hidden aria-label="Touch chart"><div class="paper small"><button data-close class="x">Close</button><h2>Touch chart</h2><div id="chartin"></div></div></section>
+
+<section id="o-pause" class="over" hidden aria-label="Paused">
+  <div class="panel"><h2>Paused</h2>
+    <div class="row"><span>Scares</span><div class="seg" data-set="scare"><button value="full">Full</button><button value="gentle">Gentle</button></div></div>
+    <div class="row"><span>Flashing lights</span><div class="seg" data-set="flash"><button value="full">On</button><button value="less">Reduced</button></div></div>
+    <div class="row"><span>Picture</span><div class="seg" data-set="quality"><button value="high">High</button><button value="medium">Medium</button><button value="low">Low</button></div></div>
+    <label class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-range="vol"></label>
+    <label class="row"><span>Look speed</span><input type="range" min="0.4" max="2.2" step="0.1" data-range="sens"></label>
+    <div class="go"><button data-close class="main">Keep going</button><button data-restart>Start again</button></div>
+  </div>
+</section>
+
+<section id="loading"><h1>Packem Toys</h1><p id="loadmsg">Opening the factory...</p><div id="bar"><i></i></div></section>
+
+<section id="title" hidden>
+  <div class="intro">
+    <h1>Packem Toys: Night Shift</h1>
+    <p class="story">Packem Toys closed many years ago, but the old factory still needs a guard at night. Tonight, that guard is you. You cannot trust the lights, and people say that some of the toys still move.</p>
+    <h2>What you need to do</h2>
+    <ol>
+      <li>Listen to the clue in each room. Then search in the dark for the object.</li>
+      <li>Touch the object. Read how it feels and remember the word.</li>
+      <li>Type the word at the door. Open all seven doors to get out.</li>
+    </ol>
+    <div class="go"><button id="start" class="main">Begin Your Shift</button><button id="cont" hidden></button></div>
+    <p class="warn">This game has sudden loud noises, darkness, flashing lights and some blood. You can turn down the scares and the flashing below.</p>
+    <div class="opts">
+      <h2>Options</h2>
+      <div class="row"><span>Scares</span><div class="seg" data-set="scare"><button value="full">Full</button><button value="gentle">Gentle</button></div></div>
+      <div class="row"><span>Flashing lights</span><div class="seg" data-set="flash"><button value="full">On</button><button value="less">Reduced</button></div></div>
+      <p class="how mouse"><kbd>W A S D</kbd> walk <kbd>Mouse</kbd> look <kbd>E</kbd> or click to touch <kbd>N</kbd> notebook</p>
+      <p class="how finger">Left thumb: walk. Right thumb: look. Tap a thing to touch it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="report" hidden>
+  <div class="paper wide"><h2>Shift report</h2><div id="rstats"></div>
+    <div class="cols"><div><h3>The seven doors</h3><div id="rwords"></div></div>
+      <div><h3>Write your report</h3><p>What did you touch in the dark? Describe two things. Write 30 words or more. Use three or more touch words.</p><textarea id="rtext" rows="7" placeholder="At 12:26 I touched the wall..."></textarea><p id="rcount"></p><div id="rchips"></div><p id="rdone" hidden>Good report. Your supervisor will read it. Probably.</p><div class="go"><button id="rcopy" class="main">Copy report</button><button data-restart>Work another shift</button></div></div></div>
+  </div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
