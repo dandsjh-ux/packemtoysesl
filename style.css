@@ -92,3 +92,6 @@ section.over{position:fixed;inset:0;display:grid;place-items:center;padding:12px
 @media (prefers-reduced-motion:reduce){#call button,#goal.new{animation:none}}
 body.playing:not(.over) #gl{cursor:none}
 #kcluet b{color:#ffcf6a}
+.row span[lang]{font:500 .92em "PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+#o-caught{background:rgba(0,0,0,.55)}#o-caught p{font-size:18px}#o-caught #ctip{color:#8dffbd}
+.hugged #hud>*:not(#sub){visibility:hidden}

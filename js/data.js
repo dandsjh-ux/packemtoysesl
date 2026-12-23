@@ -7,7 +7,7 @@ export const PLAQUE_NAMES = [
   { n: 'Alicia', f: 'Gochi Hand', c: '#1d5fc0', b: 1.5 }, { n: 'Mark', f: 'Gaegu', c: '#22242a', b: 2.5 }, { n: 'Chaoqi', f: 'Indie Flower', c: '#7a35b0', b: 2 }, { n: 'Sheena', f: 'Nanum Pen Script', c: '#6a0909', b: 1.5, scrawl: 0.6, stain: [0.86, 0.24, 15] },
   { n: 'Tomas', f: 'Nanum Pen Script', c: '#4a4d55', b: 1.5 }, { n: 'Priya', f: 'Swanky and Moo Moo', c: '#d2620f', b: 3 }, { n: 'Oliver', f: 'Just Me Again Down Here', c: '#1b0c0a', b: 1.5, scrawl: 0.8, stain: [0.12, 0.8, 20] }, { n: 'Hana', f: 'Covered By Your Grace', c: '#0f7f86', b: 1, stain: [0.9, 0.82, 24] },
   { n: 'Yusuf', f: 'Loved by the King', c: '#6a0909', b: 3, scrawl: 0.9, stain: [0.88, 0.2, 18] }, { n: 'Beatrix', f: 'Indie Flower', c: '#1f55a8', b: 2, hand: [0.84, 0.62, 1.05, 0.5] }, { n: 'Davin', f: 'Gochi Hand', c: '#2c8a3c', b: 1.5 }, { n: 'Mei Lin', f: 'Reenie Beanie', c: '#1b0c0a', b: 2, scrawl: 0.7, stain: [0.5, 0.95, 13] },
-  { n: 'Kofi', f: 'Gaegu', c: '#a3301c', b: 2.5 }, { n: 'Ines', f: 'Just Me Again Down Here', c: '#740808', b: 2.5, scrawl: 1.1, hand: [0.12, 0.62, 1.1, -0.4] }, { n: 'Jun', f: 'Gochi Hand', c: '#7d0707', b: 2, scrawl: 1.3, stain: [0.84, 0.3, 34] },
+  { n: 'Jinyi', f: 'Gaegu', c: '#a3301c', b: 2.5 }, { n: 'Ines', f: 'Just Me Again Down Here', c: '#740808', b: 2.5, scrawl: 1.1, hand: [0.12, 0.62, 1.1, -0.4] }, { n: 'Jun', f: 'Gochi Hand', c: '#7d0707', b: 2, scrawl: 1.3, stain: [0.84, 0.3, 34] },
 ];
 export const KID_FONTS = [...new Set(PLAQUE_NAMES.map(k => k.f))];
 
@@ -142,6 +142,18 @@ export const LINES = {
   no1: { v: 'host', t: '[disappointed, sweet] Oh dear. That is not how it feels.' },
   no2: { v: 'host', t: '[flat, cold] Wrong. Touch it again.' },
   no3: { v: 'doll', t: '[whispering] They moved.' },
+  // the maze behind door seven
+  mz_in: { v: 'host', t: '[quiet, warm, sinister theme park host] Seven doors! Well done. [slow, creepy] But you have not met everybody yet.' },
+  mz_go: { v: 'host', t: '[excited, shouting theme park host] Wake up, everyone! Our friend is leaving! [delighted] Who wants a great big hug?' },
+  mz_run: { v: 'boss', t: '[panicked, talking on the phone] Hey! Can you hear me? Do not let them hug you! [shouting] Run! [breathing fast] Look for the green arrows. They go to the exit!' },
+  mz_wait: { v: 'child', t: '[whispering, sad] Wait for us. Please wait.' },
+  mz_soft: { v: 'doll', t: '[singsong whisper] Do not run. We are so soft.' },
+  mz_behind: { v: 'doll', t: '[whispering slowly] Look behind you.' },
+  mz_wrong: { v: 'host', t: '[playful, sinister] Oh dear. The exit is not that way.' },
+  mz_hug: { v: 'host', t: '[soft, warm, sinister] There, there. [slow, low whisper] A big, soft hug. For ever.' },
+  mz_dead: { v: 'doll', t: '[whispering slowly] Now you will never want to leave.' },
+  mz_again: { v: 'host', t: '[cheerful theme park host] You came back! [excited] They missed you so much!' },
+  mz_out: { v: 'host', t: '[shouting, desperate, angry] No! Come back! You did not say goodbye!' },
   end: { v: 'boss', t: '[surprised, talking on the phone] Oh! You\'re, um, you\'re still there? [nervous chuckle] Nobody ever picks up in the morning. [hesitant, quiet] Listen. That plaque on the wall. Don\'t look at it. Just, uh, just walk out of the front door. [forced cheerful] Same time tomorrow? [chuckling nervously] Hehehe.' },
 };
 const PA = ['[cheerful theme park host] ', '[cheerful theme park host] ', '[tired theme park host] ', '[quiet, playful, creepy] ', '[whispering, creepy] ', '[quiet, slow, sinister] ', '[whispering slowly, sinister] '];
@@ -159,6 +171,9 @@ export const ZH = {
   jam: ['你会一直想和它们玩，永远不想停！'], back: ['欢迎……回来。'], there: ['原来你在这里。'], play: ['来和我们一起玩吧。'], hold: ['再也没有人抱我了。'], giggle: ['嘻嘻嘻嘻。'], stay: ['留下来。留下来陪我们。'], leave: ['我们其实很想离开。'], jester: ['哈哈哈哈！惊喜！'], hug: ['抱……抱我。'],
   ok1: ['答对了！你的手指真聪明！'], ok2: ['没错！请进吧！'], ok3: ['很好。再靠近一点。'], no1: ['哎呀。摸起来不是这种感觉。'], no2: ['错了。再摸一次。'], no3: ['它们动了。'],
   end: ['哦！你，呃，你还在啊？早上从来没有人接电话。', '听着。墙上那块名字牌，不要看它。', '你就，呃，从前门走出去就好。明天同一时间见？', '嘿嘿嘿。'],
+  mz_in: ['七扇门都打开了！做得好。不过，你还没有见过所有的朋友呢。'], mz_go: ['大家快醒醒！我们的朋友要走了！谁想要一个大大的拥抱？'],
+  mz_run: ['喂！你能听见吗？别让它们抱住你！', '快跑！找绿色的箭头。箭头会带你去出口！'],
+  mz_wait: ['等等我们。请等一等。'], mz_soft: ['别跑。我们很软的。'], mz_behind: ['看看你的后面。'], mz_wrong: ['哎呀。出口不在那边。'], mz_hug: ['乖，乖。一个又大又软的拥抱。永远抱着你。'], mz_dead: ['现在，你永远都不会想离开了。'], mz_again: ['你回来啦！它们好想你！'], mz_out: ['不！回来！你还没有说再见！'],
   pa1: ['一号门！我们快乐的海报后面藏着什么？', '它又硬又红，还会刮你的皮肤。它摸起来怎么样？'],
   pa2: ['二号门！每只泰迪熊的肚子里都有一个秘密。', '它是白色的，很轻，蓬起来像一朵云。', '它摸起来怎么样？'],
   pa3: ['三号门！先唤醒机器，再摸一摸链条。', '它又黑又亮，沾在手指上洗不掉。', '它摸起来怎么样？'],

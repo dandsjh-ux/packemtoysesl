@@ -16,6 +16,7 @@ Then open http://localhost:8811.
 | | Computer | Touchscreen |
 |---|---|---|
 | Walk | W A S D or arrow keys | Left thumb |
+| Run | Hold Shift | Push the left thumb all the way |
 | Look | Mouse | Right thumb |
 | Touch, open, read | E or click | Tap the thing, or the round button |
 | Notebook | N | Notebook button |
@@ -37,7 +38,13 @@ Students must find and touch the object before the door accepts a word. Touching
 
 Help grows with each wrong answer: first a pointer to the chart, then the first letter, then the meaning. A close word (for example "hard" for bricks) gets its own message. Every third wrong answer brings a scare.
 
-Spoken lines have English and Chinese subtitles. The Chinese is in `ZH` in `js/data.js`.
+Spoken lines have English and Chinese subtitles. **Chinese subtitles: On / Off** is on the start card and the pause screen. The Chinese is in `ZH` in `js/data.js`.
+
+## The toy maze
+
+Behind door seven is the Toy Floor, a maze of 15 by 16 squares. All the toys wake up and slowly walk after the player. Green arrows on the floor point to the exit, which leads back to the Welcome Hall and the end of the story.
+
+If a toy catches the player, the toys hug the player, the screen goes dark, and the player can try the maze again. Each new try has more arrows and slower toys. The maze has no dead ends, and the toys are always slower than a walking player while they are near.
 
 At the end there is a shift report with a short writing task, which counts the touch words used.
 
@@ -47,12 +54,12 @@ At the end there is a shift report with a short writing task, which counts the t
 - The start card warns about loud noises, darkness, flashing lights and the blood in room 6.
 - The game saves at each door in that browser, so a student can continue.
 - On a slow computer, choose Pause, then Picture: Low.
-- To jump to a room, add `?skip=4` (1 to 7) to the address.
+- To jump to a room, add `?skip=4` (1 to 7) to the address. `?skip=8` starts in the maze.
 
 ## Files
 
 - `js/data.js`: all words, clues, meanings and spoken lines
-- `js/game.js`: story, scares, doors. `js/rooms.js` and `js/hall.js`: the rooms. `js/toys.js`: the toys
+- `js/game.js`: story, scares, doors. `js/rooms.js` and `js/hall.js`: the rooms. `js/maze.js`: the maze, the chase and the hug. `js/toys.js`: the toys
 - `audio/`, `tex/`: sounds and textures, made by the scripts in `tools/`
 - `tools/gen-audio.mjs` makes the voices again with Fish Audio S3 Pro through OpenRouter. It reads `OPENROUTER_API_KEY` from the environment
 

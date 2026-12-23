@@ -49,9 +49,16 @@
     <div class="row"><span>Scares</span><div class="seg" data-set="scare"><button value="full">Full</button><button value="gentle">Gentle</button></div></div>
     <div class="row"><span>Flashing lights</span><div class="seg" data-set="flash"><button value="full">On</button><button value="less">Reduced</button></div></div>
     <div class="row"><span>Picture</span><div class="seg" data-set="quality"><button value="high">High</button><button value="medium">Medium</button><button value="low">Low</button></div></div>
+    <div class="row"><span>Chinese subtitles <span lang="zh-Hans">中文字幕</span></span><div class="seg" data-set="zh"><button value="on">On</button><button value="off">Off</button></div></div>
     <label class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-range="vol"></label>
     <label class="row"><span>Look speed</span><input type="range" min="0.4" max="2.2" step="0.1" data-range="sens"></label>
     <div class="go"><button data-close class="main">Keep going</button><button data-restart>Start again</button></div>
+  </div>
+</section>
+
+<section id="o-caught" class="over" hidden aria-label="The toys caught you">
+  <div class="panel"><h2>The toys caught you</h2><p>They hugged you, and they did not let go.</p><p id="ctip"></p>
+    <div class="go"><button id="again" class="main">Try the maze again</button><button id="tohome">Stop for now</button></div>
   </div>
 </section>
 
@@ -73,6 +80,7 @@
       <h2>Options</h2>
       <div class="row"><span>Scares</span><div class="seg" data-set="scare"><button value="full">Full</button><button value="gentle">Gentle</button></div></div>
       <div class="row"><span>Flashing lights</span><div class="seg" data-set="flash"><button value="full">On</button><button value="less">Reduced</button></div></div>
+      <div class="row"><span>Chinese subtitles <span lang="zh-Hans">中文字幕</span></span><div class="seg" data-set="zh"><button value="on">On</button><button value="off">Off</button></div></div>
       <p class="how mouse"><kbd>W A S D</kbd> walk <kbd>Mouse</kbd> look <kbd>E</kbd> or click to touch <kbd>N</kbd> notebook</p>
       <p class="how finger">Left thumb: walk. Right thumb: look. Tap a thing to touch it.</p>
     </div>

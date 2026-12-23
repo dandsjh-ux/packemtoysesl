@@ -6,7 +6,7 @@ const SFX = ['amb', 'hum', 'show', 'musicbox', 'sting1', 'sting2', 'sting3', 'cy
 
 export class Sound {
   constructor() { this.buf = {}; this.raw = {}; this.ctx = null; this.vol = 1; this.scare = 1; this.voice = null; this.loops = {}; this.sub = null; this.embedded = window.PACK_AUDIO; }
-  fetchRaw(url) { return this.raw[url] ||= this.embedded?.[url] ? Promise.resolve(Uint8Array.from(atob(this.embedded[url]), c => c.charCodeAt(0)).buffer) : (async () => { for (let i = 0; i < 4; i++) { try { const r = await fetch(url, AbortSignal.timeout ? { signal: AbortSignal.timeout(25000) } : {}); if (r.ok) return await r.arrayBuffer(); } catch {} await new Promise(r => setTimeout(r, 400 * (i + 1))); } delete this.raw[url]; return null; })(); }
+  fetchRaw(url) { return this.raw[url] ||= this.embedded?.[url] ? Promise.resolve(Uint8Array.from(atob(this.embedded[url]), c => c.charCodeAt(0)).buffer) : (async () => { for (let i = 0; i < 4; i++) { try { const r = await fetch(url, AbortSignal.timeout ? { signal: AbortSignal.timeout(25000) } : {}); if (r.ok) return await r.arrayBuffer(); if (r.status === 404) return null; } catch {} await new Promise(r => setTimeout(r, 400 * (i + 1))); } delete this.raw[url]; return null; })(); }
   preload() { const q = [...SFX.map(s => `audio/sfx/${s}.mp3`), ...Object.keys(LINES).map(l => `audio/voice/${l}.mp3`)]; const run = async () => { while (q.length) await this.fetchRaw(q.shift()); }; return Promise.all([run(), run(), run(), run()]); }
   init() {
     if (this.ctx) return this.ctx.resume();
@@ -34,7 +34,7 @@ export class Sound {
   // speak a line. fx: 'phone', 'pa' (broken speaker) or none. Returns {dur, src, rate(t), done}
   async say(id, { fx, at, vol = 1, sub = true, rate = 1, who } = {}) {
     // a slow connection must never freeze the game: after 3 seconds the line runs as subtitles without sound
-    const b = await Promise.race([this.load(`audio/voice/${id}.mp3`, 'v_' + id), new Promise(r => setTimeout(r, 3000, null))]); this.stopVoice(); const words = TIMES[id] || [], dur = b ? b.duration / rate : ((words.at(-1)?.[2] || 2.4) + 0.6) / rate;
+    const b = await Promise.race([this.load(`audio/voice/${id}.mp3`, 'v_' + id), new Promise(r => setTimeout(r, 3000, null))]); this.stopVoice(); const words = wordsOf(id), dur = b ? b.duration / rate : ((words.at(-1)?.[2] || 2.4) + 0.6) / rate;
     if (!this.ctx) return { id, dur, t0: 0, src: null, words };
     if (!b) return this.voice = { id, src: null, dur, t0: this.ctx.currentTime, words, rate, sub, who, lines: sub ? chunk(id) : [] };
     const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; let n = s;
@@ -47,9 +47,11 @@ export class Sound {
   update() { const v = this.voice; if (!v) return; const t = (this.ctx.currentTime - v.t0) * v.rate; if (!v.src && t > v.dur * v.rate) { this.voice = null; this.sub?.('', ''); return; } if (!v.sub) return; let cur = null; for (const l of v.lines) if (t >= l.t - 0.08) cur = l; if (cur !== v.cur) { v.cur = cur; this.sub?.(cur?.text || '', v.who || '', cur?.zh || ''); } }
   duck(on) { if (!this.ctx) return; this.amb.gain.setTargetAtTime(on ? 0.4 : 0.8, this.ctx.currentTime, 0.3); }
 }
+// when each word is spoken. A line that has no recording yet gets a guess, so its subtitles still move along
+const wordsOf = id => { if (TIMES[id]) return TIMES[id]; let t = 0.1; return clean(LINES[id].t).split(/\s+/).filter(x => /[a-z0-9]/i.test(x)).map(x => { const a = t, b = a + 0.16 + x.length * 0.045; t = b + (/[.!?]$/.test(x) ? 0.45 : 0.04); return [x, a, b]; }); };
 // splits a line into subtitle pieces and finds when each piece starts
 export function chunk(id) {
-  const text = clean(LINES[id].t), parts = text.match(/[^.!?]+[.!?]+["']?\s*/g) || [text], w = TIMES[id] || [], out = []; let k = 0, acc = '', t = 0;
+  const text = clean(LINES[id].t), parts = text.match(/[^.!?]+[.!?]+["']?\s*/g) || [text], w = wordsOf(id), out = []; let k = 0, acc = '', t = 0;
   for (const p of parts) { const n = p.split(/\s+/).filter(x => /[a-z0-9]/i.test(x)).length, st = w[Math.min(k, w.length - 1)]?.[1] ?? 0; if (!acc) t = st; acc += p; k += n; if ((acc.length > 46 && !/\.\.\.\s*$/.test(acc)) || p === parts[parts.length - 1]) { out.push({ t, text: acc.trim(), zh: ZH[id]?.[out.length] || '' }); acc = ''; } }
   return out;
 }
